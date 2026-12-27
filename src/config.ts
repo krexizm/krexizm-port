@@ -29,7 +29,7 @@ export const config = {
     {
       name: 'Discord' as const,
       url: `https://discord.com/users/${DISCORD_ID}` as const,
-      handle: 'krexizm.js' as const,
+      handle: 'krexizm.asm' as const,
       description: 'Community and chat' as const,
     },
     {
@@ -40,8 +40,8 @@ export const config = {
     },
     {
       name: 'Instagram' as const,
-      url: 'https://instagram.com/werzyizm' as const,
-      handle: '@werzyizm' as const,
+      url: 'https://instagram.com/krexizm' as const,
+      handle: '@krexizm' as const,
       description: 'Instagram Profile' as const,
     },
   ],
