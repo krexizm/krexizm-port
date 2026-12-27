@@ -1,140 +1,85 @@
-import { useState, useRef, useEffect } from 'react';
-import { m } from 'framer-motion';
+import { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Github, Mail } from 'lucide-react';
 import { config } from '@/config';
-import { ExternalLink, Mail, Copy, Check } from 'lucide-react';
-import { GithubIcon, DiscordIcon, InstagramIcon, TelegramIcon } from '@/components/Footer';
-
-const iconMap: Record<string, typeof GithubIcon> = {
-  GitHub: GithubIcon,
-  Discord: DiscordIcon,
-  Telegram: TelegramIcon,
-  Instagram: InstagramIcon,
-};
-
-const links = config.socials.map(s => ({
-  ...s,
-  icon: iconMap[s.name],
-}));
 
 export default function ConnectPage() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const copyTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   async function copyEmail() {
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
       await navigator.clipboard.writeText(config.email);
       setCopyState('copied');
-      window.clearTimeout(copyTimer.current);
-      copyTimer.current = window.setTimeout(() => setCopyState('idle'), 2000);
     } catch {
       setCopyState('failed');
     }
   }
 
-  const copyLabel =
-    copyState === 'copied' ? 'Copied to clipboard.' : copyState === 'failed' ? 'Copy failed — select the address above.' : 'Replies usually within a day.';
-
   return (
     <div className="page-content">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6">
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <h1 className="text-3xl sm:text-4xl font-bold mb-2" style={{ fontFamily: "'Geist Mono', monospace" }}>Connect</h1>
-          <p className="text-secondary">Find me across the internet</p>
-        </m.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {links.map((link, i) => (
-            <m.a
-              key={link.name}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="glass glass-hover p-4 sm:p-6 flex items-center gap-3 sm:gap-4 no-underline group"
-            >
-            <div className="text-secondary group-hover:text-foreground transition-colors">
-              {link.icon && <link.icon size={20} />}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-foreground" style={{ fontFamily: "'Geist Mono', monospace" }}>
-                  {link.name}
-                </h3>
-                <ExternalLink size={12} className="text-muted" />
-              </div>
-              <p className="text-sm text-secondary">{link.description}</p>
-              <p className="text-xs text-muted mt-1 font-mono" style={{ fontFamily: "'Geist Mono', monospace" }}>
-                {link.handle}
-              </p>
-            </div>
-            </m.a>
-          ))}
-        </div>
-
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="glass p-6 text-center"
-        >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="w-2 h-2 rounded-full bg-[#23a55a] animate-pulse" />
-            <span className="text-sm text-secondary">Currently available for collaboration</span>
-          </div>
-          <p className="text-xs text-muted">
-            Open to networking, open source contributions, and interesting projects.
+      <div className="mx-auto max-w-2xl space-y-7 px-4 sm:px-6">
+        <header>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            Contact
           </p>
-        </m.div>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Get in touch
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-secondary sm:text-base">
+            For project questions, open-source collaboration or technical discussions,
+            email is the most direct way to reach me.
+          </p>
+        </header>
 
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="glass p-6 sm:p-8"
-        >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Mail size={20} className="text-secondary" />
-            <h2 className="text-xl font-bold" style={{ fontFamily: "'Geist Mono', monospace" }}>
+        <section className="glass p-5 sm:p-6" aria-labelledby="email-heading">
+          <div className="flex items-center gap-3">
+            <Mail size={19} className="text-secondary" />
+            <h2 id="email-heading" className="text-lg font-semibold text-foreground">
               Email
             </h2>
           </div>
-          <p className="text-sm text-secondary text-center mb-6">
-            No contact form — mail me directly and it lands in my inbox.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <a
-              href={`mailto:${config.email}`}
-              className="glass glass-hover flex-1 min-w-0 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-mono text-foreground no-underline"
-              style={{ fontFamily: "'Geist Mono', monospace" }}
+              href={'mailto:' + config.email}
+              className="flex min-w-0 flex-1 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3 font-mono text-sm text-foreground no-underline transition-colors hover:border-white/25"
             >
-              <Mail size={14} className="shrink-0 text-secondary" />
               <span className="truncate">{config.email}</span>
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="glass glass-hover inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-mono text-secondary hover:text-foreground cursor-pointer shrink-0 sm:min-w-[8.5rem]"
-              style={{ fontFamily: "'Geist Mono', monospace" }}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm text-secondary transition-colors hover:border-white/25 hover:text-foreground"
             >
-              {copyState === 'copied' ? <Check size={14} className="text-[#23a55a]" /> : <Copy size={14} />}
-              {copyState === 'copied' ? 'Copied' : 'Copy'}
+              {copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}
+              {copyState === 'copied' ? 'Copied' : 'Copy address'}
             </button>
           </div>
-
-          <p className="text-xs text-muted text-center mt-4 min-h-[1rem]" aria-live="polite">
-            {copyLabel}
+          <p className="mt-3 min-h-5 text-xs text-muted" aria-live="polite">
+            {copyState === 'copied'
+              ? 'Email address copied.'
+              : copyState === 'failed'
+                ? 'Could not access the clipboard. Select the address to copy it.'
+                : ' '}
           </p>
-        </m.div>
+        </section>
+
+        <a
+          href={config.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="glass glass-hover flex items-center justify-between gap-4 p-5 text-foreground no-underline"
+        >
+          <span className="flex items-center gap-3">
+            <Github size={19} className="text-secondary" />
+            <span>
+              <span className="block font-semibold">GitHub</span>
+              <span className="mt-1 block text-sm text-secondary">@krexizm · source code and projects</span>
+            </span>
+          </span>
+          <ArrowUpRight size={17} className="shrink-0 text-muted" />
+        </a>
       </div>
     </div>
   );
