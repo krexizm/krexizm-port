@@ -1,4 +1,5 @@
 import { Activity, Code2 } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa6';
 import { config } from '@/config';
 
 export default function Footer() {
@@ -27,7 +28,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-foreground"
           >
-            <Code2 size={12} /> Source
+            <FaGithub size={12} /> Source
           </a>
         </div>
       </div>
