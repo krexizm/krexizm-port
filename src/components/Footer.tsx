@@ -1,4 +1,4 @@
-import { Activity, Code2, Github } from 'lucide-react';
+import { Activity, Code2 } from 'lucide-react';
 import { config } from '@/config';
 
 export default function Footer() {
@@ -27,7 +27,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-foreground"
           >
-            <Github size={12} /> Source
+            <Code2 size={12} /> Source
           </a>
         </div>
       </div>
