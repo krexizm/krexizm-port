@@ -1,4 +1,4 @@
-const DISCORD_ID = '294284623746301954' as const;
+const DISCORD_ID = '524623496379105281' as const;
 
 export const config = {
   // My Infos
