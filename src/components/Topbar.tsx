@@ -56,7 +56,7 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
   }
 
   return (
-    <nav className={\`topbar \${scrolled ? 'is-scrolled' : ''}\`} aria-label="Primary navigation" onKeyDown={handleKeyDown}>
+    <nav className={'topbar ' + (scrolled ? 'is-scrolled' : '')} aria-label="Primary navigation" onKeyDown={handleKeyDown}>
       <m.div
         className="topbar-indicator"
         animate={{ left: indicator.left, width: indicator.width }}
@@ -66,7 +66,7 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
         <button
           key={tab.id}
           ref={(el) => { if (el) tabRefs.current.set(tab.id, el); }}
-          className={\`topbar-tab \${activePage === tab.id ? 'active' : ''}\`}
+          className={'topbar-tab ' + (activePage === tab.id ? 'active' : '')}
           onClick={() => onNavigate(tab.id)}
           type="button"
           aria-current={activePage === tab.id ? 'page' : undefined}
