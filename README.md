@@ -1,75 +1,85 @@
-# Krex portfolio
+# krexizm
 
-Personal portfolio for [krexizm.cc](https://krexizm.cc), built with React, TypeScript and Vite.
-
-## Focus
-
-- Software development: Go, Rust and TypeScript
-- Linux systems: primarily Debian-based environments
-- Networking: network fundamentals, WireGuard, Cisco and MikroTik
-
-The site presents areas of focus rather than proficiency scores or unsupported credentials.
+Personal portfolio site for [myself](https://krexizm.cc) — built with React, TypeScript, and Vite.
 
 ## Features
 
-- Project-led overview with manually curated repositories
-- Project descriptions that disclose platform constraints and experimental status
-- Education and direct email contact
-- Responsive dark layout with restrained motion
+- Real-time Discord status via [Lanyard](https://lanyard.eggsy.xyz/) WebSocket
+- Live Vienna clock + live age counter
+- GitHub repos, contribution graph, language stats, and star counts
+- Discord widgets (current/played games)
+- Contact by direct email link with a copy-to-clipboard button
+- Animated page transitions with Framer Motion
+- Dark glassmorphism design with responsive layout
 - Code-split pages via React.lazy
 - Auto-generated sitemap.xml
+- Discord component link embed (custom preview when the site is shared)
 
-## Tech stack
+## Tech Stack
 
 - React 19 + TypeScript
 - Vite 8
 - Tailwind CSS 4
-- Framer Motion
-- Lucide React
+- Framer Motion 14
+- Lucide React (icons)
+- React Icons (tech logos)
+- React Country Flag
 
-## Getting started
+## Getting Started
 
-~~~bash
+```bash
 npm install
 npm run dev
-~~~
+```
 
 ## Build
 
-~~~bash
+```bash
 npm run build
-~~~
+```
 
-Output is written to dist/. The sitemap is generated during the build.
+Output goes to `dist/`. Sitemap is auto-generated at `dist/sitemap.xml`.
 
 ## Checks
 
-~~~bash
+```bash
 npm run lint
 npm test
-~~~
+```
 
-## Project structure
+## Project Structure
 
-~~~text
+```
 src/
-├── components/       # Navigation, footer, error boundary and UI components
-├── lib/              # Shared utilities
-├── pages/            # Overview, education, projects and contact
-├── config.ts         # Public profile details and technical focus
-├── App.tsx           # Application shell and lazy-loaded pages
-├── main.tsx          # Entry point
-└── index.css         # Global styles
-~~~
+├── components/       # Topbar, Footer, ErrorBoundary, SplitText, BlurText, CountUp
+│   └── ui/           # shadcn Badge component
+├── hooks/            # useLanyard (Discord WebSocket)
+├── lib/              # Utilities (flags, tech icons, Discord helpers, linkify, fetch hook)
+├── pages/            # Profile, Education, Work, Connect
+├── config.ts         # Site configuration
+├── App.tsx           # Root with lazy-loaded pages
+├── main.tsx          # Entry point with ErrorBoundary
+└── index.css         # Global styles + glass utilities
+```
 
 ## Configuration
 
-Edit src/config.ts to update the display name, subtitle, location, email address, GitHub URL and technical focus areas.
+Edit `src/config.ts` to update:
+
+- Display name, subtitle, location, country
+- Discord user ID
+- GitHub username
+- Social links (GitHub, Discord, Telegram, Instagram)
+- Skills and tech stack
 
 ## Contact
 
-The contact page links directly to email and GitHub. No third-party contact form service is used.
+The Connect page opens a `mailto:` link and can copy the address to the clipboard; no third-party form service is involved. The address lives in `src/config.ts` as `email`.
+
+## Discord link embed
+
+`index.html` contains a `<script id="discord:component-embed" type="application/json">` block that Discord reads when the site is shared, replacing the default preview with a container, buttons and the Open Graph image. It must stay in the server-rendered markup (max 3000 bytes) and the Open Graph tags remain as fallback. Validate changes with the [Embed Debugger](https://discord.com/developers/embeds).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0 License](LICENSE)

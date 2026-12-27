@@ -13,15 +13,16 @@
   --color-foreground: #f0f0f0;
   --color-surface: #141414;
   --color-surface-elevated: #1a1a1a;
-  --color-muted: #666666;
-  --color-secondary: #a0a0a0;
+  --color-muted: #555555;
+  --color-secondary: #888888;
   --color-accent: #e0e0e0;
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-border-hover: rgba(255, 255, 255, 0.2);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
 
   --radius: 0.75rem;
 }
 
+/* ── Base ────────────────────────────────────────────── */
 html {
   background: #0a0a0a;
   color-scheme: dark;
@@ -40,8 +41,8 @@ body {
 }
 
 :where(a, button, [role='button']):focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.55);
-  outline-offset: 3px;
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
 }
 
 h1,
@@ -54,26 +55,37 @@ footer {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Solid surfaces keep the dark visual identity without the frosted-glass effect. */
+/* ── Glass Utility ───────────────────────────────────── */
 .glass {
-  background: #111111;
-  border: 1px solid #292929;
-  border-radius: 12px;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+@media (min-width: 640px) {
+  .glass {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
 }
 
 .glass-hover {
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-hover:hover {
-  background: #151515;
-  border-color: #414141;
+  background: rgba(26, 26, 26, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
-/* Compact, static navigation. */
+/* ── Topbar ──────────────────────────────────────────── */
 .topbar {
   position: fixed;
-  top: 18px;
+  top: 24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
@@ -82,23 +94,65 @@ footer {
   gap: 2px;
   padding: 4px;
   padding-top: max(4px, env(safe-area-inset-top));
-  border: 1px solid #292929;
   border-radius: 9999px;
-  background: #111111;
+  background: rgba(14, 14, 14, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   max-width: calc(100vw - 2rem);
-  transition: top 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease,
+    background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Settles in once the page starts scrolling. */
 .topbar.is-scrolled {
   top: 12px;
-  background: #0e0e0e;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 3px;
+  background: rgba(10, 10, 10, 0.9);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.9);
+  transform: translateX(-50%) scale(0.985);
 }
 
 @media (max-width: 639px) {
   .topbar {
     top: 12px;
   }
+}
+
+@media (min-width: 640px) {
+  .topbar {
+    padding: 6px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .topbar.is-scrolled {
+    top: 16px;
+    padding: 4px;
+  }
+}
+
+.topbar-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(var(--border-angle, 0deg), rgba(255,255,255,0.12), transparent 40%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borderRotate 8s linear infinite;
+}
+
+@keyframes borderRotate {
+  to { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 .topbar-tab {
@@ -109,10 +163,10 @@ footer {
   font-family: 'Geist Mono', monospace;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #999999;
+  letter-spacing: 0.02em;
+  color: #888;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition: color 0.25s ease;
   background: transparent;
   border: none;
   outline: none;
@@ -122,14 +176,13 @@ footer {
 
 @media (min-width: 640px) {
   .topbar-tab {
-    padding: 9px 18px;
+    padding: 8px 20px;
     font-size: 13px;
   }
 }
 
-.topbar-tab:hover,
-.topbar-tab.active {
-  color: #ffffff;
+.topbar-tab:hover {
+  color: #ccc;
 }
 
 .topbar-tab:focus-visible {
@@ -138,6 +191,11 @@ footer {
   outline-offset: -3px;
 }
 
+.topbar-tab.active {
+  color: #fff;
+}
+
+/* Four tabs have to fit a 320px viewport without clipping. */
 @media (max-width: 380px) {
   .topbar {
     gap: 0;
@@ -152,18 +210,20 @@ footer {
 
 .topbar-indicator {
   position: absolute;
-  top: 5px;
-  height: calc(100% - 10px);
+  top: 6px;
+  height: calc(100% - 12px);
   border-radius: 9999px;
-  background: #222222;
-  border: 1px solid #333333;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
 
+/* ── Page wrapper ────────────────────────────────────── */
 .page-content {
   padding-top: max(90px, env(safe-area-inset-top) + 90px);
-  padding-bottom: 36px;
-  min-height: calc(100vh - 64px);
+  padding-bottom: 80px;
+  min-height: 100vh;
 }
 
 @media (min-width: 640px) {
@@ -172,7 +232,24 @@ footer {
   }
 }
 
-/* Used by the lazy-page fallback. */
+/* ── Marquee ─────────────────────────────────────────── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  gap: 2rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Skeleton shimmer ────────────────────────────────── */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -185,6 +262,7 @@ footer {
   border-radius: 8px;
 }
 
+/* ── Skip Link ───────────────────────────────────────── */
 .skip-link {
   position: absolute;
   top: -100%;
@@ -208,6 +286,7 @@ footer {
   outline-offset: 2px;
 }
 
+/* ── Scrollbar ───────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -217,21 +296,23 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333333;
+  background: #333;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555555;
+  background: #555;
 }
 
+/* ── Reduced Motion ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *:not([style*="framer"]):not([data-framer-motion]) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
   }
 }

@@ -4,10 +4,10 @@ import { m, AnimatePresence } from 'framer-motion';
 type Page = 'profile' | 'education' | 'work' | 'connect';
 
 const tabs: { id: Page; label: string }[] = [
-  { id: 'profile', label: 'Overview' },
-  { id: 'education', label: 'Background' },
-  { id: 'work', label: 'Projects' },
-  { id: 'connect', label: 'Contact' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'education', label: 'Education' },
+  { id: 'work', label: 'Work' },
+  { id: 'connect', label: 'Connect' },
 ];
 
 export default function Topbar({ activePage, onNavigate }: { activePage: Page; onNavigate: (p: Page) => void }) {
@@ -17,7 +17,9 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
 
   const updateIndicator = useCallback(() => {
     const el = tabRefs.current.get(activePage);
-    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
+    if (el) {
+      setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
+    }
   }, [activePage]);
 
   useEffect(() => {
@@ -25,6 +27,7 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
     const observer = new ResizeObserver(updateIndicator);
     if (el) observer.observe(el);
     updateIndicator();
+    // Web fonts land after first paint and change tab widths.
     document.fonts.ready.then(updateIndicator).catch(() => {});
     window.addEventListener('resize', updateIndicator);
     return () => {
@@ -41,14 +44,13 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
   }, []);
 
   function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
-    const current = tabs.findIndex((tab) => tab.id === activePage);
+    const current = tabs.findIndex((t) => t.id === activePage);
     let next = current;
     if (e.key === 'ArrowRight') next = (current + 1) % tabs.length;
     else if (e.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = tabs.length - 1;
     else return;
-
     e.preventDefault();
     const page = tabs[next].id;
     onNavigate(page);
@@ -56,17 +58,18 @@ export default function Topbar({ activePage, onNavigate }: { activePage: Page; o
   }
 
   return (
-    <nav className={'topbar ' + (scrolled ? 'is-scrolled' : '')} aria-label="Primary navigation" onKeyDown={handleKeyDown}>
+    <nav className={`topbar ${scrolled ? 'is-scrolled' : ''}`} aria-label="Sections" onKeyDown={handleKeyDown}>
+      <div className="topbar-border" />
       <m.div
         className="topbar-indicator"
         animate={{ left: indicator.left, width: indicator.width }}
-        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
       />
       {tabs.map((tab) => (
         <button
           key={tab.id}
           ref={(el) => { if (el) tabRefs.current.set(tab.id, el); }}
-          className={'topbar-tab ' + (activePage === tab.id ? 'active' : '')}
+          className={`topbar-tab ${activePage === tab.id ? 'active' : ''}`}
           onClick={() => onNavigate(tab.id)}
           type="button"
           aria-current={activePage === tab.id ? 'page' : undefined}
@@ -83,10 +86,10 @@ export function PageTransition({ children, pageKey }: { children: ReactNode; pag
     <AnimatePresence mode="wait">
       <m.div
         key={pageKey}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
       >
         {children}
       </m.div>
