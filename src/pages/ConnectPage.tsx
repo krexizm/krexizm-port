@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Code2, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa6';
 import { config } from '@/config';
 
 export default function ConnectPage() {
@@ -72,7 +73,7 @@ export default function ConnectPage() {
           className="glass glass-hover flex items-center justify-between gap-4 p-5 text-foreground no-underline"
         >
           <span className="flex items-center gap-3">
-            <Code2 size={19} className="text-secondary" />
+            <FaGithub size={19} className="text-secondary" />
             <span>
               <span className="block font-semibold">GitHub</span>
               <span className="mt-1 block text-sm text-secondary">@krexizm · source code and projects</span>
